@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day, Hammy! 🤍</title>
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(#ffd6e7, #ffc0cb);
+    color: #3a003a;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    text-align: center;
+    color: purple;
+    margin-bottom: 10px;
+  }
+
+  .timer {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #6a0dad;
+    margin-bottom: 25px;
+  }
+
+  p {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  img {
+    display: block;
+    margin: 20px auto;
+    max-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .caption {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background-color: purple;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  button:hover {
+    background-color: #6a0dad;
+  }
+
+  hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 2px solid #6a0dad;
+  }
+
+  .ending {
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Heyy Hammyyyyyyyy! 🤍🤍🤍🤍</h1>
+
+<!-- Countdown Timer -->
+<div class="timer" id="countdown">Loading countdown...</div>
+
+<p>
+Heyyy! Happy Valentine’s Dayyy 🤍  
+I’m really glad I got to know you. Meeting you made life better. <br><br>
+
+Thank you for always being there and helping me.  
+You’ve helped more than you probably realize, and I truly appreciate that 🤍🤍🤍🤍 <br><br>
+
+I can’t even describe how thankful I am for you.  
+And of course, thanks to Dragon for introducing us <br><br>
+
+You’re genuinely smart AND a great artist too.  
+Hope you do amazing in school, and your creativity is inspiring! <br><br>
+
+I’m really proud of you and proud to say I know you and talk to you.  
+Having such an amazing friend is an honor (❁´◡`❁) <br><br>
+
+You’re talented and will become a wonderful vet.  
+You deserve all the pride in the world.  
+And always remember: I’ve got your back if you ever need anything.  
+If something’s bothering you, I’m here to listen 🤍 <br><br>
+
+I value every conversation we have.  
+You’re someone I trust and feel comfortable being myself around, and that means a lot. <br><br>
+
+I’m always praying for your success and happiness.  
+And sorry again for what happened before 🙏😔<br><br>
+
+Never forget that you matter and that you’re appreciated.  
+Everything will be okay—just have faith in God and trust His plan 🤍🤍  
+I’ll always support you and cheer for you when you succeed. <br><br>
+
+Happy Valentine’s Day, Hammyyyyy 🤍🤍🤍
+</p>
+
+<!-- Images -->
+<img src="1.png" alt="Chilling in JJS">
+<div class="caption">Chilling in JJS 🤍</div>
+
+<img src="2.png" alt="Scary game?">
+<div class="caption">I thought this game would be scary 😹😐</div>
+
+<img src="3.png" alt="Game result">
+<div class="caption">Can't remember if we won that game or not 🤔</div>
+
+<img src="4.png" alt="Hey baldy">
+<div class="caption">Hey baldy lol 😂🤍</div>
+
+<img src="5.png" alt="Reveal">
+<div class="caption">Guess who did a shit reveal 😅🤍</div>
+
+<img src="6.png" alt="Baldy comeback">
+<div class="caption">Ay baldy has come back 😂🤍</div>
+
+<hr>
+
+<!-- Music -->
+<h2>🎶 Music Corner 🤍</h2>
+<p>Click a song to play:</p>
+
+<button onclick="playSong('dance')">▶️ Dance Alone</button>
+<button onclick="playSong('snap')">▶️ Snap Snap</button>
+<button onclick="stopAll()">⏸ Stop Music</button>
+
+<audio id="dance" loop>
+  <source src="Dance Alone.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="snap" loop>
+  <source src="snap snap.mp3" type="audio/mpeg">
+</audio>
+
+<p class="ending">
+I hope you liked the website, Hammy :D 🤍🤍🤍 <br>
+Sorry if it’s not perfect—I really tried 😓🤍
+</p>
+
+</div>
+
+<script>
+// Music controls
+function playSong(songId) {
+  stopAll();
+  document.getElementById(songId).play();
+}
+
+function stopAll() {
+  const songs = ["dance", "snap"];
+  songs.forEach(id => {
+    const audio = document.getElementById(id);
+    audio.pause();
+    audio.currentTime = 0;
+  });
+}
+
+// Countdown Timer
+function updateCountdown() {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  let valentine = new Date(`February 14, ${currentYear} 00:00:00`);
+
+  if (now > valentine) {
+    valentine = new Date(`February 14, ${currentYear + 1} 00:00:00`);
+  }
+
+  const diff = valentine - now;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdown").textContent =
+    `${days}d ${hours}h ${minutes}m ${seconds}s until Valentine’s Day!`;
+}
+
+// Update every second
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
